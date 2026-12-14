@@ -1,0 +1,259 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap');
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'DM Sans', sans-serif;
+    background: #fff;
+}
+
+/* PAGE PRINCIPALE */
+.details-page {
+    min-height: 85vh;
+    padding: 70px 8%;
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 80px;
+    align-items: center;
+    background: #f7f7f5;
+}
+
+/* PARTIE IMAGE */
+.details-image {
+    position: relative;
+    height: 570px;
+    background: #e9e6df;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-radius: 4px;
+}
+
+.details-image::before {
+    content: "";
+    position: absolute;
+    width: 380px;
+    height: 380px;
+    border: 1px solid #ffffff80;
+    border-radius: 50%;
+}
+.not-found{
+    color: #ffffff;
+}
+.details-image::after {
+    content: "FRAGRANCE";
+    position: absolute;
+    bottom: 25px;
+    left: 30px;
+    font-size: 11px;
+    letter-spacing: 6px;
+    color: #777;
+}
+
+.details-badge {
+    position: absolute;
+    top: 25px;
+    left: 25px;
+    background: #222;
+    color: #fff;
+    padding: 10px 16px;
+    font-size: 10px;
+    letter-spacing: 2px;
+    z-index: 2;
+}
+
+/* FLACON */
+.grand-flacon {
+    width: 165px;
+    height: 250px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #ffffff, #c8b99d);
+    border: 3px solid #ffffff;
+    border-radius: 15px 15px 30px 30px;
+    font-size: 65px;
+    color: #9d8254;
+    box-shadow: 20px 25px 45px #0002;
+    transition: 0.5s;
+    z-index: 1;
+}
+
+.details-image:hover .grand-flacon {
+    transform: scale(1.07) translateY(-8px);
+}
+
+/* INFORMATIONS */
+.details-info {
+    padding: 20px 0;
+}
+
+.details-subtitle {
+    color: #aa8a53;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 4px;
+}
+
+.details-info h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(38px, 5vw, 65px);
+    font-weight: 500;
+    line-height: 1.15;
+    color: #222;
+    margin: 22px 0;
+}
+
+/* LIGNE */
+.ligne-doree {
+    width: 55px;
+    height: 2px;
+    background: #b79a66;
+    margin: 25px 0;
+}
+
+/* MARQUE */
+.details-marque {
+    font-size: 14px;
+    color: #888;
+}
+
+.details-marque strong {
+    color: #222;
+    margin-left: 8px;
+}
+
+/* DESCRIPTION */
+.details-description {
+    max-width: 430px;
+    color: #777;
+    font-size: 14px;
+    line-height: 2;
+    margin: 25px 0;
+}
+
+/* PRIX */
+.details-prix {
+    font-family: 'Playfair Display', serif;
+    font-size: 38px;
+    color: #a98951;
+    margin: 30px 0;
+}
+
+/* BOUTON */
+.acheter-btn {
+    background: #222;
+    color: white;
+    border: 1px solid #222;
+    padding: 17px 35px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.acheter-btn:hover {
+    background: #aa8a53;
+    border-color: #aa8a53;
+    transform: translateY(-3px);
+}
+
+/* SEPARATION */
+.details-separation {
+    height: 1px;
+    background: #ddd;
+    margin: 45px 0 25px;
+}
+
+/* NAVIGATION */
+.navigation {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.navigation a {
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    transition: 0.3s;
+}
+
+.navigation a span {
+    color: #a98951;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.navigation a strong {
+    color: #222;
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    font-weight: 500;
+}
+
+.navigation a:hover strong {
+    color: #a98951;
+}
+
+/* PAGE INTROUVABLE */
+.not-found {
+    min-height: 75vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+    .details-page {
+        grid-template-columns: 1fr;
+        gap: 35px;
+        padding: 45px 6%;
+    }
+
+    .details-image {
+        height: 450px;
+    }
+}
+
+@media (max-width: 550px) {
+    .details-page {
+        padding: 25px 5%;
+    }
+
+    .details-image {
+        height: 340px;
+    }
+
+    .grand-flacon {
+        width: 125px;
+        height: 200px;
+    }
+
+    .details-info h1 {
+        font-size: 38px;
+    }
+
+    .details-prix {
+        font-size: 30px;
+    }
+
+    .navigation a strong {
+        font-size: 14px;
+    }
+
+    .acheter-btn {
+        width: 100%;
+    }
+}

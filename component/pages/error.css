@@ -1,0 +1,165 @@
+
+/* IMPORTATION GOOGLE FONT */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* PAGE 404 */
+.not-found {
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #111, #24211b, #111);
+    overflow: hidden;
+    position: relative;
+}
+
+/* CERCLES DECORATIFS */
+.not-found::before,
+.not-found::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid rgba(193, 157, 91, 0.2);
+    animation: floating 6s ease-in-out infinite;
+}
+
+.not-found::before {
+    width: 350px;
+    height: 350px;
+    top: -100px;
+    left: -100px;
+}
+
+.not-found::after {
+    width: 450px;
+    height: 450px;
+    bottom: -180px;
+    right: -120px;
+    animation-delay: 2s;
+}
+
+/* CONTENU */
+.error-content {
+    max-width: 8050px;
+    width: 100%;
+    text-align: center;
+    padding: 60px 35px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(193, 157, 91, 0.3);
+    border-radius: 25px;
+    backdrop-filter: blur(15px);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+    position: relative;
+    z-index: 1;
+    animation: apparition 0.8s ease;
+}
+
+/* CODE 404 */
+.error-code {
+    font-size: clamp(100px, 20vw, 170px);
+    font-weight: 800;
+    width: 100%;
+    line-height: 1;
+    letter-spacing: 8px;
+    color: #c9a45c;
+    text-shadow: 0 0 30px rgba(201, 164, 92, 0.3);
+    margin-bottom: 25px;
+    animation: pulse 3s infinite;
+}
+
+/* TITRE */
+.error-content h2 {
+    color: white;
+    font-size: 28px;
+    font-weight: 600;
+    margin-bottom: 18px;
+}
+
+/* DESCRIPTION */
+.error-content p {
+    color: #aaa;
+    font-size: 15px;
+    line-height: 1.9;
+    margin-bottom: 35px;
+}
+
+/* BOUTON */
+.back-button {
+    padding: 15px 35px;
+    background: linear-gradient(135deg, #c9a45c, #a67c36);
+    border: none;
+    border-radius: 50px;
+    color: #171717;
+    font-size: 15px;
+    font-weight: 600;
+    font-family: 'Poppins', sans-serif;
+    cursor: pointer;
+    transition: 0.4s ease;
+    box-shadow: 0 8px 25px rgba(201, 164, 92, 0.2);
+}
+
+.back-button:hover {
+    transform: translateY(-5px);
+    background: linear-gradient(135deg, #e5c47d, #c9a45c);
+    box-shadow: 0 12px 30px rgba(201, 164, 92, 0.4);
+}
+
+/* ANIMATIONS */
+@keyframes apparition {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.04);
+    }
+}
+
+@keyframes floating {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-25px);
+    }
+}
+
+/* RESPONSIVE */
+@media (max-width: 600px) {
+    .error-content {
+        padding: 45px 20px;
+    }
+
+    .error-content h2 {
+        font-size: 21px;
+    }
+
+    .error-content p {
+        font-size: 13px;
+    }
+
+    .back-button {
+        padding: 13px 25px;
+        font-size: 13px;
+    }
+}

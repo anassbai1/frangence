@@ -1,0 +1,249 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Audiowide&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Roboto:ital,wght@0,100..900;1,100..900&family=Sofia+Sans:ital,wght@0,1..1000;1,1..1000&display=swap');
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+     
+}
+
+body {
+
+    background: #f8f7f4;
+    color: #202020;  font-family: "Roboto", sans-serif;
+}
+
+/* PAGE */
+.riha {
+    padding: 60px 7%;
+}
+
+/* ENTETE */
+.entete {
+    text-align: center;
+    margin-bottom: 55px;
+}
+
+.entete span {
+    color: #b18b4a;
+    letter-spacing: 5px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.entete h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 48px;
+    margin: 15px 0;
+}
+
+.entete p {
+    color: #888;
+    font-size: 14px;
+}
+
+/* GRID */
+.grille {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    max-width: 1250px;
+    margin: auto;
+}
+
+/* CARTE */
+.twichia {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    border: 1px solid #eee9df;
+    transition: 0.4s ease;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.04);
+}
+
+.twichia:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.12);
+}
+
+/* IMAGE */
+.image-parfum {
+    height: 250px;
+    background: linear-gradient(145deg, #eee8dc, #d9cdb7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.badge {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    background: #222;
+    color: #d9b66b;
+    padding: 7px 12px;
+    font-size: 10px;
+    letter-spacing: 1px;
+    border-radius: 3px;
+}
+
+.flacon {
+    width: 100px;
+    height: 145px;
+    border-radius: 20px 20px 25px 25px;
+    border: 2px solid rgba(255,255,255,0.8);
+    background: linear-gradient(135deg, #ffffffaa, #b99a65aa);
+    box-shadow: 0 15px 30px #0002;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 45px;
+    color: #a17c39;
+    transition: 0.4s;
+}
+
+.twichia:hover .flacon {
+    transform: scale(1.12) rotate(5deg);
+}
+
+/* INFORMATIONS */
+.info {
+    padding: 23px;
+}
+.search-container {
+     width: 85%;
+    max-width: 850px;
+    height: 65px;
+    margin: 35px auto;
+    padding: 0 25px;
+
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    background: rgba(255, 255, 255, 0.9);
+    border: 1.5px solid #e4d8c1;
+    border-radius: 50px;
+}
+.search-container input {
+    width: 95%;
+    margin: 35px auto;
+    padding: 0 25px;
+    border: none;
+    height: 55px;
+    gap:15px
+}
+.vali select{ 
+    min-width: 180px;
+  padding: 13px 35px 13px 15px;
+  border: 2px solid #e2e8f0;
+  border-radius: 10px;
+  background-color: white;
+  color: #334155;
+  font-size: 15px;
+  cursor: pointer;
+  outline: none;
+  transition: all 0.3s ease;
+}
+.info h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 23px;
+    margin-bottom: 8px;
+}
+
+.marque {
+    color: #999;
+    font-size: 13px;
+    margin-bottom: 22px;
+}
+
+/* PRIX ET BOUTON */
+.bas {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid #eee;
+    padding-top: 17px;
+}
+
+.prix {
+    color: #ae8742;
+    font-size: 19px;
+    font-weight: 600;
+}
+
+.bas button {
+    background: #202020;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.bas button:hover {
+    background: #b18b4a;
+}
+
+/* FILTRES */
+.filtres {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin: 25px auto;
+    flex-wrap: wrap;
+}
+
+.filtres button {
+    padding: 11px 25px;
+    border: 1px solid #d8c7a6;
+    border-radius: 30px;
+    background: white;
+    color: #333;
+    cursor: pointer;
+    font-family: 'Poppins', sans-serif;
+    transition: 0.3s;
+}
+
+.filtres button:hover {
+    background: #eee5d5;
+}
+
+.filtres button.active {
+    background: #202020;
+    color: #d9b66b;
+    border-color: #202020;
+}
+
+.resultats {
+    max-width: 1250px;
+    margin: 20px auto;
+    color: #999;
+    font-size: 13px;
+}
+
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+    .grille {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .riha {
+        padding: 35px 5%;
+    }
+
+    .grille {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .entete h1 {
+        font-size: 35px;
+    }
+}

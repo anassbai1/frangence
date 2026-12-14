@@ -1,0 +1,25 @@
+.parf{
+    height: 30%;
+    top: 50px;
+    
+}
+.parf img{
+    width: 100%;
+    top: 25px;
+
+    
+    
+}
+.parf p{
+    font-size: 25px;
+    text-align: center;
+    top: 54px;
+    display: flex;
+}
+.parf button{
+    color: aliceblue;
+    background-color: black;
+    padding: 10px;
+
+
+}
