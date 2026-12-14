@@ -11,6 +11,7 @@ import Error from "../component/pages/error"
 import Simpleout from '../component/layout/simpleout'
 import Details from '../component/details'
 import Users from '../component/pages/users';
+import Login from '../component/pages/login'
 
 function App() {
   const [count, setCount] = useState(0)
@@ -18,11 +19,13 @@ function App() {
   return (
     <>
     <Routes>
+      <Route element={<Simpleout />}>
         <Route path="/" element={<PARS />} />
-        <Route path="/parfum-homme" element={<PPP />} /><Route path="/users" element={<Users />} />
+        <Route path="/parfum-homme" element={<PPP />} />
         <Route path="/parfum-homme/:id" element={<Details />} />
-         
-
+        <Route path="/login" element={<Login />} />
+         <Route path="/users" element={<Users />} />
+</Route>
 
 
         

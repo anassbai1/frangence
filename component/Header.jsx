@@ -26,7 +26,7 @@ function Header() {
         </nav>
 
         <div className="nav-actions">
-          <button>Se connecter</button>
+          <button><Link to="/login">Se connecter</Link></button>
           <button className="cart-button">
             🛒 Panier
           </button>

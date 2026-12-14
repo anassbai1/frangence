@@ -33,7 +33,7 @@ function Phomme({titre,marque,prix,children}) {
 
     return (
         <>
-        <Header />
+       
             <Stats parfums={filterpar} />
 
             <div className="riha">
