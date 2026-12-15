@@ -15,7 +15,7 @@ function Details() {
     if (!parf) {
         return (
             <>
-                <Header />
+                
                 <div className="not-found">
                     <h2>Votre parfum n'est pas trouvé</h2>
                     <Link to="/">Retour à l'accueil</Link>
@@ -35,7 +35,7 @@ function Details() {
 
     return (
         <>
-            <Header />
+            
 
             <div className="details-page">
 

@@ -5,6 +5,7 @@ function Login() {
   const [username, setusername] = useState("");
   const [password, setpassword] = useState("");
   const [eror,seteror]=useState("")
+  const [isloading,setloading] =useState(false)
 
   function handleSubmit(e) {
     e.preventDefault()
@@ -15,13 +16,25 @@ function Login() {
         return
         
     }
+    setloading(true);
     fetch('https://dummyjson.com/auth/login', {
   method: 'POST',
   headers: { 'Content-Type': 'application/json' },
   body: JSON.stringify({  username,    password  }),
 })
-.then(res => res.json())
-.then(console.log);
+.then(res => {
+     if (!res.ok) {
+          throw new Error("Pas de liste");
+        }
+        return res.json();
+      })
+      .then(console.log)
+      .catch(problem => {        seteror(problem.message);
+      })
+      .finally(() => {
+        setloading(false);
+      });
+
     
   }
 
@@ -53,8 +66,8 @@ function Login() {
           />
         </div>
         {eror && <p className="error-message">{eror}</p> }
-        <button type="submit" className="login-button">
-          Login
+        <button type="submit" disabled = {isloading} className="login-button">
+          {isloading ? "try to login ..." : "login"}
         </button>
 
         <p className="register-text">
