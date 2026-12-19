@@ -1,11 +1,25 @@
 import React, { useState } from 'react';
 import './login.css';
+import { data } from 'react-router';
 
 function Login() {
   const [username, setusername] = useState("");
   const [password, setpassword] = useState("");
   const [eror,seteror]=useState("")
   const [isloading,setloading] =useState(false)
+  const [log,setlog]=useState(() => {
+  const saved = localStorage.getItem("userdata")
+  return saved ? JSON.parse(saved) : null
+} )
+
+function Logout() {
+localStorage.removeItem("userdata") 
+seteror("")
+setloading("")
+setusername("")
+setpassword("")
+setlog("")
+}
 
   function handleSubmit(e) {
     e.preventDefault()
@@ -28,7 +42,14 @@ function Login() {
         }
         return res.json();
       })
-      .then(console.log)
+      .then((data) => {
+        const user= {
+          id:data.id,
+          firstName:data.firstName
+        }
+        localStorage.setItem("userdata",JSON.stringify(user))
+        setlog(user)
+      } )
       .catch(problem => {        seteror(problem.message);
       })
       .finally(() => {
@@ -38,6 +59,15 @@ function Login() {
     
   }
 
+if (log) {
+    return (
+      <>
+      <h1>Bienvenue Mr {log.firstName}</h1>
+      <button onClick={Logout}>Logout</button>
+      </>
+    )
+  
+}
   return (
     <div className="login-container">
       <form className="login-form" onSubmit={handleSubmit}>
